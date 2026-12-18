@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a35">
+  <meta name="description" content="透過互動問答、發電成本與環境輻射監測，認識核能科學。">
+  <title>核能觀測站｜核能科普小遊戲</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#home" aria-label="核能觀測站首頁">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>核能觀測站<small>NUCLEAR OBSERVATORY</small></span>
+      </a>
+      <nav aria-label="主要導覽">
+        <a href="#home" data-nav="home">首頁</a>
+        <a href="#quiz" data-nav="quiz">迷思挑戰</a>
+        <a href="#cost" data-nav="cost">成本比較</a>
+        <a href="#radiation" data-nav="radiation">輻射監測</a>
+        <a href="#about" data-nav="about">關於本站</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> 科學探索計畫 <span class="eyeline"></span> 01 / 04</div>
+          <h1>核能觀測站<span class="title-dot">.</span></h1>
+          <p class="hero-lead">從迷思到數據，一起探索核能。</p>
+          <p class="hero-description">用幾道小挑戰認識核能，查看不同發電方式的成本，並探索臺灣的環境輻射監測資訊。</p>
+          <a class="button primary" href="#quiz">開始迷思挑戰 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 440 350" role="presentation">
+            <defs>
+              <radialGradient id="halo"><stop stop-color="#56d9c2" stop-opacity=".24"/><stop offset="1" stop-color="#56d9c2" stop-opacity="0"/></radialGradient>
+              <radialGradient id="core" cx="32%" cy="25%"><stop stop-color="#ddfff1"/><stop offset=".42" stop-color="#68e4c5"/><stop offset="1" stop-color="#168976"/></radialGradient>
+              <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8db8bb" opacity=".3"/></pattern>
+            </defs>
+            <rect width="440" height="350" fill="url(#dots)"/>
+            <circle cx="220" cy="172" r="164" fill="url(#halo)"/>
+            <g fill="none" stroke="#64d8c2">
+              <circle cx="220" cy="172" r="139" stroke-dasharray="2 7" opacity=".48"/>
+              <circle cx="220" cy="172" r="115" opacity=".17"/>
+              <ellipse cx="220" cy="172" rx="140" ry="50" transform="rotate(-28 220 172)" stroke-width="2.2"/>
+              <ellipse cx="220" cy="172" rx="140" ry="50" transform="rotate(32 220 172)" stroke-width="2.2"/>
+              <ellipse cx="220" cy="172" rx="140" ry="50" transform="rotate(90 220 172)" stroke-width="2.2"/>
+            </g>
+            <g fill="#b5ffe5"><circle cx="108" cy="126" r="6"/><circle cx="319" cy="243" r="6"/><circle cx="220" cy="32" r="6"/></g>
+            <circle cx="220" cy="172" r="23" fill="url(#core)"/>
+            <g fill="#8cc9c0" font-family="monospace" font-size="10" letter-spacing="2">
+              <text x="22" y="30">FIG. 01</text><text x="300" y="327">ATOM MODEL</text>
+            </g>
+            <g stroke="#8cc9c0" opacity=".6"><path d="M22 42h42 M376 310h42 M22 300v22h22 M396 22h22v22" fill="none"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="section-heading"><div><div class="kicker">EXPLORE</div><h2>探索主題</h2></div><span class="heading-line"></span></div>
+      <div class="cards">
+        <a class="topic-card" href="#quiz">
+          <span class="card-index">01 / QUIZ</span><span class="card-icon" aria-hidden="true">?</span>
+          <h3>迷思挑戰</h3><p>判斷常見說法，答題後立即看解析。</p><span class="card-link">進入挑戰 →</span>
+        </a>
+        <a class="topic-card" href="#cost">
+          <span class="card-index">02 / COST</span><span class="card-icon bars-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h3>發電成本</h3><p>比較不同發電方式每度電的成本。</p><span class="card-link">查看比較 →</span>
+        </a>
+        <a class="topic-card" href="#radiation">
+          <span class="card-index">03 / MONITOR</span><span class="card-icon" aria-hidden="true">◎</span>
+          <h3>輻射監測</h3><p>前往核安會監測網查看各地即時資訊。</p><span class="card-link">查看監測 →</span>
+        </a>
+      </div>
+      <div class="intro-strip"><span class="kicker">站長的話</span><p>這些年核能問題吵得沸沸揚揚，網路上也流傳著許多關於核能的謠言，我希望透過這網頁能解開常見的核能迷思</p><a href="#about">關於本站 →</a></div>
+    </section>
+    <section id="quiz" class="page" hidden>
+      <div class="page-heading"><div class="kicker">01 / QUIZ</div><h1>迷思挑戰</h1><p>選出你認為正確的答案，看看科學如何解釋。</p></div>
+      <div class="panel quiz-panel">
+        <div class="quiz-meta"><span id="question-count"></span><span id="score"></span></div>
+        <div class="progress-track" role="progressbar" aria-label="答題進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
+        <div id="quiz-content" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="cost" class="page" hidden>
+      <div class="page-heading"><div class="kicker">02 / COST</div><h1>發電成本比較</h1><p>以台電自發電力資料比較每度電的成本。</p></div>
+      <div class="panel">
+        <div class="panel-top"><div><h2>每度電成本</h2><p class="muted">單位：新臺幣元／度（kWh）</p></div>
+          <label class="year-label">資料年度 <select id="year"><option value="114">114 年自編決算</option><option value="113">113 年審定決算</option></select></label>
+        </div>
+        <div id="cost-chart" class="chart"></div>
+        <div class="note">此為台電自發電力的歷史成本，與購入電力、電價及新建電廠的全生命週期成本不同。各類機組的折舊、燃料與發電量會影響數值。</div>
+        <a class="source" href="https://hc1.taipower.com.tw/media/wsmhgaiw/%E5%90%84%E7%A8%AE%E7%99%BC%E9%9B%BB%E6%96%B9%E5%BC%8F%E4%B9%8B%E7%99%BC%E9%9B%BB%E6%88%90%E6%9C%AC-115%E5%B9%B43%E6%9C%88%E5%BA%95%E6%AD%A2.pdf" target="_blank" rel="noopener noreferrer">資料來源：台灣電力公司《各種發電方式之發電成本》 ↗</a>
+      </div>
+    </section>
+    <section id="radiation" class="page" hidden>
+      <div class="page-heading"><div class="kicker">03 / MONITOR</div><h1>環境輻射監測</h1><p>透過核能安全委員會的官方監測網查看各站資料。</p></div>
+      <div class="panel">
+        <div class="panel-top"><div><h2>核安會環境輻射監測網</h2><p class="muted">監測值與更新時間以官方網站顯示為準。</p></div>
+          <a class="button secondary" href="https://rmsp.nusc.gov.tw/index.html" target="_blank" rel="noopener noreferrer">開啟官方網站 ↗</a>
+        </div>
+        <div class="note">本站使用核安會公開資料。部署後每 15 分鐘嘗試更新一次，最新資訊與更新狀態請參閱官方監測網。</div>
+        <div class="monitor-tools">
+          <label for="station-search">搜尋站點</label>
+          <input id="station-search" type="search" placeholder="輸入站名，例如台北">
+          <button id="refresh-monitor" class="button secondary" type="button">重新讀取</button>
+        </div>
+        <p id="monitor-status" class="muted" role="status"></p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">監測站</th><th scope="col">劑量率（μSv/h）</th><th scope="col">監測時間</th></tr></thead><tbody id="station-rows"></tbody></table></div>
+        <a class="source" href="https://www.nusc.gov.tw/open/gammamonitor_u.csv" target="_blank" rel="noopener noreferrer">資料來源：核安會環境輻射即時監測資訊（CSV） ↗</a>
+      </div>
+    </section>
+    <section id="about" class="page" hidden>
+      <div class="page-heading"><div class="kicker">04 / ABOUT</div><h1>關於本站</h1><p>一個以公開資料為基礎的核能科普小遊戲。</p></div>
+      <div class="panel prose"><h2>站長的話</h2><p>這些年核能問題吵得沸沸揚揚，網路上也流傳著許多關於核能的謠言，我希望透過這網頁能解開常見的核能迷思</p>
+      <h2>資料與延伸閱讀</h2><ul>
+        <li><a href="https://www.nusc.gov.tw/" target="_blank" rel="noopener noreferrer">核能安全委員會 ↗</a></li>
+        <li><a href="https://rmsp.nusc.gov.tw/index.html" target="_blank" rel="noopener noreferrer">環境輻射監測網 ↗</a></li>
+        <li><a href="https://www.taipower.com.tw/" target="_blank" rel="noopener noreferrer">台灣電力公司 ↗</a></li>
+        <li><a href="https://www.iaea.org/topics/radiation-protection" target="_blank" rel="noopener noreferrer">國際原子能總署輻射防護 ↗</a></li>
+      </ul><p class="muted">本站內容供科普學習使用，實際監測資訊請以官方公告為準。</p></div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><span>✳ 核能觀測站</span><span>科普探索 · 公開資料</span></div></footer>
+</body>
+</html>
